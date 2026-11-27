@@ -1,0 +1,125 @@
+<odoo>
+    <data>
+        <record id="it_project_view_list" model="ir.ui.view">
+            <field name="name">portfolio.it_project.list</field>
+            <field name="model">portfolio.it_project</field>
+            <field name="arch" type="xml">
+                <list string="Projects">
+              
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True}"/>
+                    <field name="project_url" string="Website URL"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="it_project_view_form" model="ir.ui.view">
+            <field name="name">portfolio.it_project.form</field>
+            <field name="model">portfolio.it_project</field>
+            <field name="arch" type="xml">
+                <form string="IT Project">
+                    <sheet>
+                        <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Project name"/></h1>
+                        </div>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True, 'no_quick_create': True}"
+                                   placeholder="Select tags..."/>
+                            <field name="category"/>
+                            <field name="project_url" string="Website URL" widget="url"
+                                   placeholder="https://example.com"/>
+                        </group>
+                        <notebook>
+                            <page string="Screenshots">
+                                <field name="screenshot_ids">
+                                    <list string="Screenshots (Max 5)" editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="file_name" string="File Name" placeholder="e.g. screenshot.png"/>
+                                        <field name="file" widget="image" string="Preview"
+                                               options="{'size': [0, 90]}"/>
+                                        <field name="file_url" widget="url" string="Full Image"
+                                               text="Open" readonly="1" invisible="not file_url"
+                                               options="{'website_path': True}"/>
+                                        <field name="name" string="Caption" placeholder="Caption / Title"/>
+                                    </list>
+                                    <form string="Screenshot">
+                                        <sheet>
+                                            <group>
+                                                <field name="file_name" string="File Name"/>
+                                                <field name="file" widget="image" string="Preview"
+                                                       options="{'size': [0, 240]}"/>
+                                                <field name="file_url" widget="url" string="Full Image"
+                                                       text="Open Full Image" readonly="1"
+                                                       invisible="not file_url"
+                                                       options="{'website_path': True}"/>
+                                                <field name="name" string="Caption" placeholder="Caption / Title"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Description">
+                                <field name="description" nolabel="1"
+                                       placeholder="What does this project do?" widget="html"/>
+                            </page>
+                            <page string="Social Media">
+                                <group>
+                                    <group>
+                                        <field name="social_youtube" widget="url" placeholder="https://youtube.com/..."/>
+                                        <field name="social_instagram" widget="url" placeholder="https://instagram.com/..."/>
+                                        <field name="social_tiktok" widget="url" placeholder="https://tiktok.com/..."/>
+                                        <field name="social_discord" widget="url" placeholder="https://discord.gg/..."/>
+                                    </group>
+                                    <group>
+                                        <field name="social_twitter" widget="url" placeholder="https://x.com/..."/>
+                                        <field name="social_facebook" widget="url" placeholder="https://facebook.com/..."/>
+                                        <field name="social_github" widget="url" placeholder="https://github.com/..."/>
+                                        <field name="social_linkedin" widget="url" placeholder="https://linkedin.com/..."/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter reload_on_post="True"/>
+                </form>
+            </field>
+        </record>
+
+        <record id="it_project_view_search" model="ir.ui.view">
+            <field name="name">portfolio.it_project.search</field>
+            <field name="model">portfolio.it_project</field>
+            <field name="arch" type="xml">
+                <search string="Search Projects">
+                    <field name="name"/>
+                    <field name="tag_ids"/>
+                    <field name="category"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="it_project_action" model="ir.actions.act_window">
+            <field name="name">Projects</field>
+            <field name="res_model">portfolio.it_project</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="it_project_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Add your first IT project here.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="portfolio.menu_root" name="Portfolio" sequence="10"
+                  groups="portfolio.group_portfolio_user"/>
+
+        <menuitem id="portfolio.menu_it_projects" name="Projects"
+                  parent="portfolio.menu_root"
+                  action="it_project_action"
+                  groups="portfolio.group_portfolio_user"
+                  sequence="10"/>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <record id="module_category_portfolio" model="ir.module.category">
+            <field name="name">Portfolio</field>
+            <field name="sequence">16</field>
+        </record>
+
+        <record id="res_groups_privilege_portfolio" model="res.groups.privilege">
+            <field name="name">Portfolio</field>
+            <field name="category_id" ref="module_category_portfolio"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="group_portfolio_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="res_groups_privilege_portfolio"/>
+            <field name="comment">Can view and manage only their own portfolio projects.</field>
+        </record>
+
+        <record id="group_portfolio_manager" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="res_groups_privilege_portfolio"/>
+            <field name="comment">Can view and manage all portfolio projects.</field>
+            <field name="implied_ids" eval="[Command.link(ref('group_portfolio_user'))]"/>
+            <!-- Keep every Portfolio level selectable in the Access Rights dropdown.
+                 Do not let another privilege imply this group. -->
+            <field name="implied_by_ids" eval="[(5, 0, 0)]"/>
+            <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

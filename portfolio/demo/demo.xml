@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+        <record id="it_project_0" model="portfolio.it_project">
+            <field name="name">Odoo CRM Customization</field>
+            <field name="category">it</field>
+            <field name="project_url">https://example.com/projects/odoo-crm</field>
+            <field name="description">Custom lead routing and reporting for the sales team.</field>
+        </record>
+
+        <record id="it_project_1" model="portfolio.it_project">
+            <field name="name">Inventory Sync Service</field>
+            <field name="category">it</field>
+            <field name="description">REST API that keeps warehouse stock in sync across systems.</field>
+        </record>
+
+        <record id="it_project_2" model="portfolio.it_project">
+            <field name="name">Customer Portal Redesign</field>
+            <field name="category">digital_marketing</field>
+            <field name="description">Self-service portal for customers to track orders and invoices.</field>
+        </record>
+    </data>
+</odoo>

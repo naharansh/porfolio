@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="portfolio_it_project_rule_own" model="ir.rule">
+            <field name="name">portfolio.it_project - users see own projects</field>
+            <field name="model_id" ref="model_portfolio_it_project"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+            <field name="groups" eval="[Command.link(ref('portfolio.group_portfolio_user'))]"/>
+        </record>
+
+        <record id="portfolio_it_project_rule_admin" model="ir.rule">
+            <field name="name">portfolio.it_project - admins see all projects</field>
+            <field name="model_id" ref="model_portfolio_it_project"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[Command.link(ref('portfolio.group_portfolio_manager'))]"/>
+        </record>
+    </data>
+</odoo>

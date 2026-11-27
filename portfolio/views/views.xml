@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="portfolio.list">
+      <field name="name">portfolio list</field>
+      <field name="model">portfolio.portfolio</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="portfolio.action_window">
+      <field name="name">portfolio window</field>
+      <field name="res_model">portfolio.portfolio</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="portfolio.action_server">
+      <field name="name">portfolio server</field>
+      <field name="model_id" ref="model_portfolio_portfolio"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="portfolio" id="portfolio.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="portfolio.menu_1" parent="portfolio.menu_root"/>
+    <menuitem name="Menu 2" id="portfolio.menu_2" parent="portfolio.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="portfolio.menu_1_list" parent="portfolio.menu_1"
+              action="portfolio.action_window"/>
+    <menuitem name="Server to list" id="portfolio" parent="portfolio.menu_2"
+              action="portfolio.action_server"/>
+-->
+  </data>
+</odoo>
