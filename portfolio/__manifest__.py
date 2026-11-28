@@ -5,14 +5,14 @@
 
     'description': """
 Adds an IT Projects section where internal users can record project details,
-tags, categories, screenshots, descriptions, social links, and project URLs.
+tags, categories, links, descriptions, and project URLs.
     """,
 
     'author': "Yuvmedia",
     'website': "https://www.yuvmedia.com",
 
     'category': 'Project',
-    'version': '19.0.2.1.2',
+    'version': '19.0.2.1.5',
     'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly

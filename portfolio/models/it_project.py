@@ -1,5 +1,4 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
 
 
 class ITProject(models.Model):
@@ -15,10 +14,10 @@ class ITProject(models.Model):
         string="Tags",
         help="Tags associated with this project.",
     )
-    screenshot_ids = fields.One2many(
-        "portfolio.it_project_screenshot",
+    link_ids = fields.One2many(
+        "portfolio.it_project_link",
         "project_id",
-        string="Screenshots",
+        string="Links",
     )
     category = fields.Selection(
         selection=[
@@ -30,17 +29,27 @@ class ITProject(models.Model):
     )
     project_url = fields.Char(string="Project URL")
     description = fields.Html(string="Description")
-    social_twitter = fields.Char(string="X Account")
-    social_facebook = fields.Char(string="Facebook Account")
-    social_github = fields.Char(string="GitHub Account")
-    social_linkedin = fields.Char(string="LinkedIn Account")
-    social_youtube = fields.Char(string="Youtube Account")
-    social_instagram = fields.Char(string="Instagram Account")
-    social_tiktok = fields.Char(string="TikTok Account")
-    social_discord = fields.Char(string="Discord Account")
 
-    @api.constrains("screenshot_ids")
-    def _check_max_screenshots(self):
-        for project in self:
-            if len(project.screenshot_ids) > 5:
-                raise ValidationError("You can upload a maximum of 5 screenshots per project.")
+    @api.onchange("link_ids")
+    def _onchange_link_ids(self):
+        link_tags = self.link_ids.mapped("tag_id")
+        if link_tags:
+            self.tag_ids = [(4, t.id) for t in link_tags]
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        for rec in records:
+            link_tags = rec.link_ids.mapped("tag_id")
+            if link_tags:
+                rec.tag_ids = [(4, t.id) for t in link_tags]
+        return records
+
+    def write(self, vals):
+        res = super().write(vals)
+        if "link_ids" in vals:
+            for rec in self:
+                link_tags = rec.link_ids.mapped("tag_id")
+                if link_tags:
+                    rec.tag_ids = [(4, t.id) for t in link_tags]
+        return res
